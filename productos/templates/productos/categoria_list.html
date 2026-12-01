@@ -1,12 +1,27 @@
-<h1>Lista de Categorias</h1>
-<ul>
+{% extends 'productos/base.html' %}
+{% block title %}Categorías{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">CADA COSA EN SU LUGAR</p><h1>Categorías<span class="accent">.</span></h1><p class="subtitle">La estructura que da sentido a tu catálogo.</p></div>
+    <a class="button button-primary" href="{% url 'productos:crear_categoria' %}"><span aria-hidden="true">+</span> Crear categoría</a>
+</section>
+<div class="section-bar"><h2>Todas las categorías <span class="count">{{ categorias|length }}</span></h2></div>
+<div class="category-grid">
     {% for categoria in categorias %}
-        <li>{{ categoria.nombre }}
-            <a href="{% url 'productos:editar_categoria' categoria.id %}">Editar</a>
-            <a href="{% url 'productos:eliminar_categoria' categoria.id %}">Eliminar</a>
-        </li>
+    <article class="panel category-card">
+        <span class="category-icon" aria-hidden="true">&#9671;</span>
+        <h3>{{ categoria.nombre }}</h3>
+        <div class="card-actions">
+            <a class="detail-link" href="{% url 'productos:editar_categoria' categoria.id %}">Editar categoría <span aria-hidden="true">&#8599;</span></a>
+            <a class="danger-link" href="{% url 'productos:eliminar_categoria' categoria.id %}" aria-label="Eliminar {{ categoria.nombre }}">Eliminar</a>
+        </div>
+    </article>
+    {% empty %}
+    <section class="empty-state panel">
+        <span class="empty-icon" aria-hidden="true">&#9671;</span><h2>Un catálogo bien organizado</h2>
+        <p>Aún no hay categorías. Crea la primera para clasificar tus productos.</p>
+        <a class="button button-primary" href="{% url 'productos:crear_categoria' %}">Crear categoría</a>
+    </section>
     {% endfor %}
-</ul>
-
-<a href="{% url 'productos:listar' %}">Ver Productos</a>
-<a href="{% url 'productos:crear_categoria' %}">Crear Categoria</a>
+</div>
+{% endblock %}

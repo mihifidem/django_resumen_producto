@@ -1,8 +1,21 @@
-<h1>Formulario de Categoria</h1>
-<form method="post">
-    {% csrf_token %}
-    <label for="nombre">Nombre:</label>
-    <input type="text" id="nombre" name="nombre" value="{{ categoria.nombre|default_if_none:'' }}">
-    <button type="submit">Guardar</button>
-</form>
-<a href="{% url 'productos:listar_categoria' %}">Volver a la lista de categorias</a>    
+{% extends 'productos/base.html' %}
+{% block title %}{% if categoria %}Editar{% else %}Crear{% endif %} categoría{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'productos:listar_categoria' %}"><span aria-hidden="true">&larr;</span> Volver a categorías</a>
+<section class="page-heading">
+    <div><p class="eyebrow">ORGANIZA TU CATÁLOGO</p><h1>{% if categoria %}Editar categoría{% else %}Crear categoría{% endif %}<span class="accent">.</span></h1><p class="subtitle">Un nombre claro para agrupar tus productos.</p></div>
+</section>
+<section class="panel form-panel compact-panel">
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" value="{{ categoria.nombre|default_if_none:'' }}">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Guardar categoría</button>
+            <a class="button button-secondary" href="{% url 'productos:listar_categoria' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

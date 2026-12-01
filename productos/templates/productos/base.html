@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>{% block title %}Productos{% endblock %} · Nexo</title>
+    <link rel="stylesheet" href="{% static 'css/tech.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'productos:listar' %}" aria-label="Nexo, inicio">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span>nexo<span class="brand-dot">.</span></span>
+        </a>
+        <p class="nav-caption">ESPACIO DE TRABAJO</p>
+        {% with route=request.resolver_match.url_name %}
+        <nav class="navigation" aria-label="Navegación principal">
+            <a href="{% url 'productos:listar' %}" {% if 'categoria' not in route %}class="active" aria-current="true"{% endif %}>
+                <span class="nav-icon" aria-hidden="true">&#9638;</span> Productos
+            </a>
+            <a href="{% url 'productos:listar_categoria' %}" {% if 'categoria' in route %}class="active" aria-current="true"{% endif %}>
+                <span class="nav-icon" aria-hidden="true">&#9671;</span> Categorías
+            </a>
+        </nav>
+        {% endwith %}
+        <div class="sidebar-note">
+            <span class="eyebrow">TODO EN SU SITIO</span>
+            <p>Tu catálogo.<br>Más claro que nunca.</p>
+            <span class="muted">Gestión de productos</span>
+        </div>
+    </aside>
+    <div class="workspace">
+        <header class="topbar">
+            <span>Workspace <span class="breadcrumb-divider">/</span> <strong>Catálogo</strong></span>
+            <span class="workspace-label"><span class="status-dot" aria-hidden="true"></span> Panel de gestión</span>
+        </header>
+        <main id="contenido" tabindex="-1">
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="footer"><span>NEXO / CATÁLOGO</span><span>Menos ruido. Más control.</span></footer>
+    </div>
+</body>
+</html>

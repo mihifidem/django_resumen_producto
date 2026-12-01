@@ -1,8 +1,32 @@
-<h1>{{ producto.nombre }}</h1>
-<p>Precio: {{ producto.precio }}</p>
-<p>Descripción: {{ producto.descripcion }}</p>
-{% if producto.imagen %}
-    <p>Imagen: <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"></p>
-{% endif %}
-<a href="{% url 'productos:listar' %}">Volver a la lista</a>
-<a href="{% url 'productos:crear' %}">Crear Producto</a>
+{% extends 'productos/base.html' %}
+{% block title %}{{ producto.nombre }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'productos:listar' %}"><span aria-hidden="true">&larr;</span> Volver a productos</a>
+<section class="page-heading">
+    <div><p class="eyebrow">FICHA DE PRODUCTO</p><h1>{{ producto.nombre }}</h1></div>
+    <a class="button button-secondary" href="{% url 'productos:editar' producto.id %}">Editar producto</a>
+</section>
+<article class="detail-layout panel">
+    <div class="detail-visual">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% else %}
+            <span class="image-placeholder"><span class="placeholder-shape" aria-hidden="true">&#9671;</span>Sin imagen</span>
+        {% endif %}
+    </div>
+    <div class="detail-body">
+        <span class="badge">{{ producto.categoria|default:"Sin categoría" }}</span>
+        <h2>Información del producto</h2>
+        <p class="detail-price">{{ producto.precio|floatformat:2 }}</p>
+        <dl class="specifications">
+            <div><dt>Disponibilidad</dt><dd>{% if producto.stock > 0 %}<span class="stock">En stock</span>{% else %}<span class="stock stock-empty">Sin stock</span>{% endif %}</dd></div>
+            <div><dt>Unidades</dt><dd>{{ producto.stock }}</dd></div>
+            <div><dt>Categoría</dt><dd>{{ producto.categoria|default:"Sin categoría" }}</dd></div>
+            <div><dt>Fecha de creación</dt><dd>{{ producto.fecha_creacion|date:"d/m/Y" }}</dd></div>
+        </dl>
+        <h3 class="description-title">Descripción</h3>
+        <div class="detail-description">{{ producto.descripcion|linebreaks }}</div>
+        <div class="form-actions"><a class="button button-secondary" href="{% url 'productos:crear' %}">Crear producto</a><a class="danger-link" href="{% url 'productos:eliminar' producto.id %}">Eliminar producto</a></div>
+    </div>
+</article>
+{% endblock %}

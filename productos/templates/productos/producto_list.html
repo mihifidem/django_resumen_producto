@@ -1,11 +1,52 @@
-<h1>Lista de Productos</h1>
-<ul>
+{% extends 'productos/base.html' %}
+{% block title %}Productos{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">TU INVENTARIO, CONECTADO</p>
+        <h1>Productos<span class="accent">.</span></h1>
+        <p class="subtitle">Un espacio para explorar y gestionar tu catálogo.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'productos:crear' %}"><span aria-hidden="true">+</span> Crear producto</a>
+</section>
+<div class="section-bar">
+    <h2>Todo el catálogo <span class="count">{{ productos|length }}</span></h2>
+    <span class="muted">Productos registrados</span>
+</div>
+<div class="product-grid">
     {% for producto in productos %}
-        <li><a href="{% url 'productos:detalle' producto.id %}">{{ producto.nombre  }} </a> 
-        <a href="{% url 'productos:editar' producto.id %}">Editar</a>
-        <a href="{% url 'productos:eliminar' producto.id %}">Eliminar</a>   </li>
+    <article class="product-card">
+        <a class="product-visual" href="{% url 'productos:detalle' producto.id %}" aria-label="Ver {{ producto.nombre }}">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+            {% else %}
+                <span class="image-placeholder"><span class="placeholder-shape" aria-hidden="true">&#9671;</span>Sin imagen</span>
+            {% endif %}
+        </a>
+        <div class="product-body">
+            <div class="card-meta">
+                <span class="badge">{{ producto.categoria|default:"Sin categoría" }}</span>
+                {% if producto.stock > 0 %}<span class="stock">En stock</span>{% else %}<span class="stock stock-empty">Sin stock</span>{% endif %}
+            </div>
+            <h3><a href="{% url 'productos:detalle' producto.id %}">{{ producto.nombre }}</a></h3>
+            <p class="product-description">{{ producto.descripcion|truncatechars:95 }}</p>
+            <div class="product-numbers"><strong class="price">{{ producto.precio|floatformat:2 }}</strong><span class="muted">{{ producto.stock }} uds.</span></div>
+            <div class="card-actions">
+                <a class="detail-link" href="{% url 'productos:detalle' producto.id %}">Ver detalle <span aria-hidden="true">&#8599;</span></a>
+                <div class="inline-actions">
+                    <a href="{% url 'productos:editar' producto.id %}" aria-label="Editar {{ producto.nombre }}">Editar</a>
+                    <a class="danger-link" href="{% url 'productos:eliminar' producto.id %}" aria-label="Eliminar {{ producto.nombre }}">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <section class="empty-state panel">
+        <span class="empty-icon" aria-hidden="true">&#9638;</span>
+        <h2>Tu catálogo empieza aquí</h2>
+        <p>Aún no hay productos. Crea el primero para empezar a organizar tu inventario.</p>
+        <a class="button button-primary" href="{% url 'productos:crear' %}">Crear producto</a>
+    </section>
     {% endfor %}
-</ul>
-<a href="{% url 'productos:crear' %}">Crear Producto</a>
-<a href="{% url 'productos:listar' %}">Ver Productos</a>
-<a href="{% url 'productos:listar_categoria' %}">Listar Categorias</a>
+</div>
+{% endblock %}

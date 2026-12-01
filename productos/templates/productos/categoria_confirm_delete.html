@@ -1,7 +1,17 @@
-<h1>Confirmar Eliminación</h1>
-<p>¿Estás seguro de que deseas eliminar el producto "{{ producto.nombre }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Eliminar</button>
-    <a href="{% url 'productos:listar' %}">Cancelar</a>
-</form>
+{% extends 'productos/base.html' %}
+{% block title %}Eliminar categoría{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'productos:listar_categoria' %}"><span aria-hidden="true">&larr;</span> Volver a categorías</a>
+<section class="panel confirmation">
+    <span class="warning-icon" aria-hidden="true">!</span>
+    <p class="eyebrow">CONFIRMAR ELIMINACIÓN</p>
+    <h1>Eliminar categoría</h1>
+    <p>¿Estás seguro de que deseas eliminar <strong>{{ categoria.nombre }}</strong>?</p>
+    <p class="muted">También se eliminarán sus productos asociados. Esta acción no se puede deshacer.</p>
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="button button-danger">Eliminar categoría</button>
+        <a class="button button-secondary" href="{% url 'productos:listar_categoria' %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
