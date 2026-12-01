@@ -1,0 +1,8 @@
+<h1>{{ producto.nombre }}</h1>
+<p>Precio: {{ producto.precio }}</p>
+<p>Descripción: {{ producto.descripcion }}</p>
+{% if producto.imagen %}
+    <p>Imagen: <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"></p>
+{% endif %}
+<a href="{% url 'productos:listar' %}">Volver a la lista</a>
+<a href="{% url 'productos:crear' %}">Crear Producto</a>
