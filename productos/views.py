@@ -1,5 +1,5 @@
 from django.shortcuts import redirect, render
-from .models import Producto
+from .models import Producto, Categoria
 from .forms import ProductoForm
 
 def crear_producto(request):
@@ -39,3 +39,45 @@ def editar_producto(request, id):
     else:
         form = ProductoForm(instance=producto)
     return render(request, 'productos/producto_form.html', {'form': form, 'producto': producto})
+
+def listar_categorias(request):
+    categorias = Categoria.objects.all()
+    return render(request, 'productos/categoria_list.html', {'categorias': categorias})
+
+def crear_categoria(request):
+    if request.method == "POST":
+        nombre = request.POST.get('nombre')
+        if nombre:
+            Categoria.objects.create(nombre=nombre)
+            return redirect('productos:listar_categoria')
+    return render(request, 'productos/categoria_form.html')
+
+
+def eliminar_categoria(request, id):
+    categoria = Categoria.objects.get(id=id)
+    if request.method == "POST":
+        categoria.delete()
+        return redirect('productos:listar_categoria')
+    return render(request, 'productos/categoria_confirm_delete.html', {'categoria': categoria})
+
+def editar_categoria(request, id):
+    categoria = Categoria.objects.get(id=id)
+    if request.method == "POST":
+        nombre = request.POST.get('nombre')
+        if nombre:
+            categoria.nombre = nombre
+            categoria.save()
+            return redirect('productos:listar_categoria')
+    return render(request, 'productos/categoria_form.html', {'categoria': categoria})   
+
+def categoria_form(request, categoria=None):
+    if request.method == "POST":
+        nombre = request.POST.get('nombre')
+        if nombre:
+            if categoria:
+                categoria.nombre = nombre
+                categoria.save()
+            else:
+                Categoria.objects.create(nombre=nombre)
+            return redirect('productos:listar_categoria')
+    return render(request, 'productos/categoria_form.html', {'categoria': categoria})
