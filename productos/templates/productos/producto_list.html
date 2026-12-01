@@ -1,0 +1,8 @@
+<h1>Lista de Productos</h1>
+<ul>
+    {% for producto in productos %}
+        <li>{{ producto.nombre }} - {{ producto.precio }}</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'productos:crear' %}">Crear Producto</a>
+<a href="{% url 'productos:listar' %}">Ver Productos</a>

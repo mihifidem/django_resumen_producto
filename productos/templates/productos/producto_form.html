@@ -1,0 +1,11 @@
+<h1>{% if producto %}Editar Producto{% else %}Crear Producto{% endif %}</h1>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Guardar</button>
+</form>
+<a href="{% url 'productos:listar' %}">Ver Productos</a>
+<a href="{% url 'productos:crear' %}">Crear Producto</a>
+
+
