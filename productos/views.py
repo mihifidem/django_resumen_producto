@@ -81,3 +81,36 @@ def categoria_form(request, categoria=None):
                 Categoria.objects.create(nombre=nombre)
             return redirect('productos:listar_categoria')
     return render(request, 'productos/categoria_form.html', {'categoria': categoria})
+
+
+#__________________________________________________________________________
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+
+class ProductoListView(ListView):
+    model = Producto
+    template_name = 'productos/producto_list.html'
+    context_object_name = "productos"
+    ordering = ["-fecha_creacion", "-pk"]
+
+class ProductoDetailView(DetailView):
+    model = Producto
+    template_name = 'productos/producto_detail.html'
+
+class ProductoCreateView(CreateView):
+    model = Producto
+    template_name = 'productos/producto_form.html'
+    fields = '__all__'
+    success_url = reverse_lazy('productos:listar')
+
+class ProductoUpdateView(UpdateView):
+    model = Producto
+    template_name = 'productos/producto_form.html'
+    fields = '__all__'
+    success_url = reverse_lazy('productos:listar')
+
+class ProductoDeleteView(DeleteView):
+    model = Producto
+    template_name = 'productos/producto_confirm_delete.html'
+    success_url = reverse_lazy('productos:listar')
+
